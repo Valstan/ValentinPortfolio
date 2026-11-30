@@ -22,7 +22,7 @@ git branch --show-current; git status --short; git log --oneline -10; gh pr list
 ## Шаг 2. Незакоммиченная работа → через PR-flow (НЕ в `main` напрямую)
 
 Ветка `feat/ fix/ chore/ docs/` → коммит → `git push -u origin <ветка>` → `gh pr create --body-file <файл>` → гейт `gates` зелёный → `gh pr merge --squash --delete-branch`.
-⚠️ **Мерж кода (`web/**`) в `main` авто-деплоит на прод** (`deploy.yml`). Локальный гейт перед PR, если трогался код: `corepack pnpm typecheck && corepack pnpm build` в `web/` (линт не настроен осознанно, см. `ci.yml`).
+⚠️ **Мерж кода (`web/**`) в `main` авто-деплоит на прод** (`deploy.yml`). Локальный гейт перед PR, если трогался код: `corepack pnpm typecheck && corepack pnpm build` в `web/` (линт не настроен осознанно, см. `ci.yml`). Если трогался `docs/`, правила или линза — `bash scripts/check-lens.sh`: карта обязана совпадать с кодом (правило обновления — в `AGENTS.md`).
 
 ## Шаг 3. Шеринг находки в brain (условный, pool #009)
 
@@ -31,6 +31,8 @@ git branch --show-current; git status --short; git log --oneline -10; gh pr list
 ## Шаг 4. Записать `docs/SESSION_HANDOFF.md`
 
 Абсолютные даты: **Статус**, **Updated**, **Где мы**, **Следующий шаг**, **Открытые вопросы владельцу**. Если незакоммиченная работа есть — handoff едет **в том же PR**, что и она (шаг 2), отдельный docs-PR не нужен.
+
+Тем же PR — если нитка проходила совет: разбор в `docs/council/<дата>-<тема>/` и строка в `docs/council/INDEX.md`; если задание меняло проект — обновлённые `docs/LENS.md` и `docs/advisors/ROSTER.md` (правило обновления — в `AGENTS.md`).
 
 ## Шаг 5. Handoff отдельным docs-PR (только если шаг 2 был пуст)
 
