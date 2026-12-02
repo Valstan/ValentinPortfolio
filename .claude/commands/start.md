@@ -18,7 +18,7 @@ description: Старт сессии «Портфолио» — синхра т�
    - [urgency COMPLIANCE] YYYY-MM-DD-slug — тема
    ```
    `urgency: high` выдели отдельно. Письма без `compliance`: `kind: directive`→MUST, `kind: idea`→SHOULD.
-5. **Handoff** `docs/SESSION_HANDOFF.md` — статус, нитка, следующий шаг. Хук `SessionStart` уже напечатал его в контекст **до pull**; если pull что-то принёс — перечитай. Если `Updated:` старше 14 дней — пометь «может быть неактуально».
+5. **Handoff** `docs/SESSION_HANDOFF.md` — статус, нитка, следующий шаг. Хук `SessionStart` уже напечатал его в контекст **до pull**; если pull что-то принёс — перечитай. Если `Updated:` старше 14 дней — пометь «может быть неактуально». Затем — **линза** `docs/LENS.md`: карта проекта (что за проект, какие модули, где что лежит). Без неё разбор идёт вслепую; порядок приёма нового задания — `docs/INGEST.md`, роли — `docs/advisors/ROSTER.md`.
 6. **Сводка main:** `git log --oneline -5` и `git status`.
 7. Кратко предложи следующий шаг из handoff.
 
